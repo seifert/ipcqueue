@@ -2,7 +2,9 @@
 Interprocess SYS V message queue implementation.
 """
 
-from .serializers import PickleSerializer
+from typing import Type
+
+from .serializers import PickleSerializer, SerializerBase
 
 try:
     import Queue as queue
@@ -58,7 +60,7 @@ class Queue(object):
     SYS V message queue.
     """
 
-    def __init__(self, key=None, max_bytes=None, serializer=PickleSerializer):
+    def __init__(self, key=None, max_bytes=None, serializer: Type[SerializerBase]=PickleSerializer):
         """
         Constructor for message queue. *key* is an unique identifier of
         the queue, must be positive number or ``0`` for private queue.
