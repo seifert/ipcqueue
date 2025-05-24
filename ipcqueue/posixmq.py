@@ -2,7 +2,9 @@
 Interprocess POSIX message queue implementation.
 """
 
-from .serializers import PickleSerializer
+from typing import Type
+
+from .serializers import PickleSerializer, SerializerBase
 
 try:
     import Queue as queue
@@ -73,7 +75,7 @@ class Queue(object):
     POSIX message queue.
     """
 
-    def __init__(self, name, maxsize=10, maxmsgsize=1024, serializer=PickleSerializer):
+    def __init__(self, name, maxsize=10, maxmsgsize=1024, serializer: Type[SerializerBase]=PickleSerializer):
         """
         Constructor for message queue. *name* is an unique identifier of the
         queue, must starts with ``/``. *maxsize* is an integer that sets
